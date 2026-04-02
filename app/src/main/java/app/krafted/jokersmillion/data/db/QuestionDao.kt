@@ -13,6 +13,9 @@ interface QuestionDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(questions: List<QuestionEntity>)
 
+    @Query("SELECT * FROM questions")
+    suspend fun getAllQuestions(): List<QuestionEntity>
+
     @Query("SELECT COUNT(*) FROM questions")
     suspend fun count(): Int
 }
