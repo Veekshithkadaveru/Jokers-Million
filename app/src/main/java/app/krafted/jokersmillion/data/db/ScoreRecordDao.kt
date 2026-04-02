@@ -10,8 +10,8 @@ interface ScoreRecordDao {
     @Insert
     suspend fun insert(record: ScoreRecord): Long
 
-    @Query("SELECT * FROM score_records WHERE category = :category ORDER BY score DESC LIMIT 10")
-    fun getTopScores(category: String): Flow<List<ScoreRecord>>
+    @Query("SELECT * FROM score_records ORDER BY score DESC LIMIT 10")
+    fun getTopScores(): Flow<List<ScoreRecord>>
 
     @Query("UPDATE score_records SET playerName = :name WHERE id = :id")
     suspend fun updatePlayerName(id: Int, name: String)

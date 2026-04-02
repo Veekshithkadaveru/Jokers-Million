@@ -44,8 +44,8 @@ class CollectionViewModel(
 
     private fun loadCollection() {
         viewModelScope.launch {
-            progressDao.getAllProgress().collect { progressList ->
-                val jesters = buildJesterList(progressList)
+            progressDao.getProgressFlow().collect { progress ->
+                val jesters = buildJesterList(progress)
                 val newlyUnlocked = jesters
                     .filter { it.isUnlocked && it.id !in acknowledgedIds }
                     .map { it.id }
@@ -69,41 +69,36 @@ class CollectionViewModel(
         _uiState.update { it.copy(newlyUnlockedIds = it.newlyUnlockedIds - id) }
     }
 
-    private fun buildJesterList(progressList: List<PlayerProgress>): List<JesterInfo> {
-        val stars = progressList.associate { it.category to it.stars }
-        val totalAttempts = progressList.sumOf { it.attempts }
-        val allThreeStars = Category.entries.all { cat -> (stars[cat.name] ?: 0) >= 3 }
+    private fun buildJesterList(progress: PlayerProgress?): List<JesterInfo> {
+        val p = progress ?: PlayerProgress()
         return listOf(
             JesterInfo(
-                1, "Punchlines Jester", "jester_punchlines", "Earn any star in Punchlines",
-                (stars["PUNCHLINES"] ?: 0) >= 1
+                1, "Punchlines Jester", "jester_punchlines", "Survive 3 Questions",
+                p.maxCorrect >= 3
             ),
             JesterInfo(
-                2, "Riddles Jester", "jester_riddles", "Earn any star in Riddles",
-                (stars["RIDDLES"] ?: 0) >= 1
+                2, "Riddles Jester", "jester_riddles", "Survive 6 Questions",
+                p.maxCorrect >= 6
             ),
             JesterInfo(
-                3, "Wordplay Jester", "jester_wordplay", "Earn any star in Wordplay",
-                (stars["WORDPLAY"] ?: 0) >= 1
+                3, "Wordplay Jester", "jester_wordplay", "Survive 9 Questions",
+                p.maxCorrect >= 9
             ),
             JesterInfo(
-                4, "Stand-Up Jester", "jester_standup", "Earn any star in Stand-Up",
-                (stars["STANDUP"] ?: 0) >= 1
+                4, "Stand-Up Jester", "jester_standup", "Survive 12 Questions",
+                p.maxCorrect >= 12
             ),
             JesterInfo(
-                5, "Comedy Facts Jester", "jester_comedy_facts", "Earn any star in Comedy Facts",
-                (stars["COMEDY_FACTS"] ?: 0) >= 1
+                5, "Comedy Facts Jester", "jester_comedy_facts", "Survive 15 Questions",
+                p.maxCorrect >= 15
             ),
             JesterInfo(
-                6, "Master Jester", "jester_master", "Earn 3★ in all categories",
-                allThreeStars
+                6, "Master Jester", "jester_master", "Win the game 3 times",
+                p.wins >= 3
             ),
             JesterInfo(
-                7,
-                "Legend Jester",
-                "jester_legend",
-                "Earn 3★ in all categories and complete 10 sessions",
-                allThreeStars && totalAttempts >= 10
+                7, "Legend Jester", "jester_legend", "Win the game 10 times",
+                p.wins >= 10
             )
         )
     }

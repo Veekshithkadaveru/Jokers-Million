@@ -6,7 +6,6 @@ import androidx.room.PrimaryKey
 @Entity(tableName = "questions")
 data class QuestionEntity(
     @PrimaryKey val id: Int,
-    val category: String,
     val difficulty: String,
     val question: String,
     val option0: String,

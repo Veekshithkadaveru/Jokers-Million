@@ -17,13 +17,6 @@ import kotlinx.coroutines.launch
 
 enum class JokerState { IDLE, HAPPY, SAD, TIMEOUT }
 
-enum class Category(val displayName: String) {
-    PUNCHLINES("Punchlines"),
-    RIDDLES("Riddles"),
-    WORDPLAY("Wordplay"),
-    STANDUP("Stand-Up"),
-    COMEDY_FACTS("Comedy Facts")
-}
 
 data class QuizUiState(
     val questions: List<Question> = emptyList(),
@@ -52,13 +45,13 @@ class QuizViewModel(
 
     private var playerName: String = ""
 
-    fun startSession(category: String, name: String = "") {
+    fun startSession(name: String = "") {
         playerName = name
         _uiState.value = QuizUiState()
         viewModelScope.launch {
             try {
-                val allQuestions = repository.loadQuestions()
-                val questions = QuestionShuffler.getSessionQuestions(allQuestions, category)
+                val allQuestions = repository.loadAll()
+                val questions = QuestionShuffler.getSessionQuestions(allQuestions)
                 _uiState.value = QuizUiState(questions = questions, timerKey = 1)
             } catch (e: Exception) {
                 _uiState.update { it.copy(loadError = true) }
@@ -91,8 +84,13 @@ class QuizViewModel(
                 selectedAnswer = index,
                 score = it.score + points,
                 correctCount = if (isCorrect) it.correctCount + 1 else it.correctCount,
-                jokerState = if (isCorrect) JokerState.HAPPY else JokerState.SAD
+                jokerState = if (isCorrect) JokerState.HAPPY else JokerState.SAD,
+                sessionComplete = !isCorrect
             )
+        }
+
+        if (!isCorrect) {
+            onSessionComplete()
         }
     }
 
@@ -130,28 +128,28 @@ class QuizViewModel(
         viewModelScope.launch {
             val state = _uiState.value
             val stars = calculateStars(state.correctCount)
-            val category = state.questions.firstOrNull()?.category ?: "PUNCHLINES"
 
             var isPersonalBest = false
             var recordId = 0L
 
             try {
-                val currentProgress = progressDao.getProgress(category)
+                val currentProgress = progressDao.getProgress()
                 isPersonalBest = state.score > (currentProgress?.bestScore ?: 0)
                 val persistedStars = maxOf(currentProgress?.stars ?: 0, stars)
 
                 progressDao.upsert(
                     PlayerProgress(
-                        category = category,
+                        id = 1,
                         stars = persistedStars,
                         bestScore = maxOf(currentProgress?.bestScore ?: 0, state.score),
-                        attempts = (currentProgress?.attempts ?: 0) + 1
+                        maxCorrect = maxOf(currentProgress?.maxCorrect ?: 0, state.correctCount),
+                        attempts = (currentProgress?.attempts ?: 0) + 1,
+                        wins = (currentProgress?.wins ?: 0) + if (state.correctCount == 15) 1 else 0
                     )
                 )
 
                 recordId = scoreDao.insert(
                     ScoreRecord(
-                        category = category,
                         score = state.score,
                         correctCount = state.correctCount,
                         playerName = playerName
@@ -177,8 +175,8 @@ class QuizViewModel(
 
     companion object {
         fun calculateStars(correctCount: Int): Int = when {
-            correctCount >= 9 -> 3
-            correctCount >= 7 -> 2
+            correctCount >= 15 -> 3
+            correctCount >= 10 -> 2
             correctCount >= 5 -> 1
             else -> 0
         }

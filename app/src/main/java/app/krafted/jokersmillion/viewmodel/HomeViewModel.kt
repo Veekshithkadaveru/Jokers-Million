@@ -10,7 +10,9 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 data class HomeUiState(
-    val starRatings: Map<String, Int> = emptyMap()
+    val globalStars: Int = 0,
+    val bestScore: Int = 0,
+    val attempts: Int = 0
 )
 
 class HomeViewModel(
@@ -26,10 +28,13 @@ class HomeViewModel(
 
     fun loadState() {
         viewModelScope.launch {
-            progressDao.getAllProgress().collect { progressList ->
-                val stars = progressList.associate { it.category to it.stars }
+            progressDao.getProgressFlow().collect { progress ->
                 _uiState.update {
-                    it.copy(starRatings = stars)
+                    it.copy(
+                        globalStars = progress?.stars ?: 0,
+                        bestScore = progress?.bestScore ?: 0,
+                        attempts = progress?.attempts ?: 0
+                    )
                 }
             }
         }

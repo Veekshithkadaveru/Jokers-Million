@@ -2,503 +2,843 @@
   "questions": [
     {
       "id": 1,
-      "category": "PUNCHLINES",
       "difficulty": "EASY",
       "question": "What do you call a fish without eyes?",
-      "options": ["A blind fish", "A fsh", "A submarine", "A seahorse"],
+      "options": [
+        "A blind fish",
+        "A fsh",
+        "A submarine",
+        "A seahorse"
+      ],
       "correctIndex": 1,
       "funFact": "The joke works because removing the 'i' (eyes) from 'fish' gives you 'fsh'.",
       "timeLimit": 15
     },
     {
       "id": 2,
-      "category": "RIDDLES",
       "difficulty": "MEDIUM",
       "question": "I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?",
-      "options": ["An echo", "A ghost", "A cloud", "A thought"],
+      "options": [
+        "An echo",
+        "A ghost",
+        "A cloud",
+        "A thought"
+      ],
       "correctIndex": 0,
       "funFact": "Echoes are sound waves reflecting off surfaces.",
       "timeLimit": 12
     },
     {
       "id": 3,
-      "category": "WORDPLAY",
       "difficulty": "HARD",
       "question": "Which word in the dictionary is spelled incorrectly?",
-      "options": ["Incorrectly", "Misspell", "Dictionary", "Irony"],
+      "options": [
+        "Incorrectly",
+        "Misspell",
+        "Dictionary",
+        "Irony"
+      ],
       "correctIndex": 0,
       "funFact": "A classic literal interpretation joke!",
       "timeLimit": 10
     },
     {
       "id": 4,
-      "category": "STANDUP",
       "difficulty": "EASY",
       "question": "Which comedian is known for the catchphrase 'I get no respect'?",
-      "options": ["George Carlin", "Rodney Dangerfield", "Richard Pryor", "Joan Rivers"],
+      "options": [
+        "George Carlin",
+        "Rodney Dangerfield",
+        "Richard Pryor",
+        "Joan Rivers"
+      ],
       "correctIndex": 1,
       "funFact": "Dangerfield's iconic persona was based on never getting a break.",
       "timeLimit": 15
     },
     {
       "id": 5,
-      "category": "COMEDY_FACTS",
       "difficulty": "MEDIUM",
       "question": "What is the longest-running live comedy show in the US?",
-      "options": ["Saturday Night Live", "The Daily Show", "Whose Line Is It Anyway?", "Comedy Central Presents"],
+      "options": [
+        "Saturday Night Live",
+        "The Daily Show",
+        "Whose Line Is It Anyway?",
+        "Comedy Central Presents"
+      ],
       "correctIndex": 0,
       "funFact": "SNL premiered on October 11, 1975.",
       "timeLimit": 12
     },
     {
       "id": 6,
-      "category": "PUNCHLINES",
       "difficulty": "EASY",
       "question": "Why don't scientists trust atoms?",
-      "options": ["They're too small", "They make up everything", "They're unpredictable", "They vibrate too much"],
+      "options": [
+        "They're too small",
+        "They make up everything",
+        "They're unpredictable",
+        "They vibrate too much"
+      ],
       "correctIndex": 1,
       "funFact": "A play on the phrase 'make up' - atoms literally compose everything.",
       "timeLimit": 15
     },
     {
       "id": 7,
-      "category": "WORDPLAY",
       "difficulty": "MEDIUM",
       "question": "What do you call a factory that makes OK products?",
-      "options": ["A decent factory", "A mediocre factory", "A satisfactory", "An average factory"],
+      "options": [
+        "A decent factory",
+        "A mediocre factory",
+        "A satisfactory",
+        "An average factory"
+      ],
       "correctIndex": 2,
       "funFact": "Satisfactory sounds like 'satisfaction' and contains 'factory'.",
       "timeLimit": 12
     },
     {
       "id": 8,
-      "category": "RIDDLES",
       "difficulty": "EASY",
       "question": "The more you take, the more you leave behind. What am I?",
-      "options": ["Money", "Footsteps", "Time", "Shadows"],
+      "options": [
+        "Money",
+        "Footsteps",
+        "Time",
+        "Shadows"
+      ],
       "correctIndex": 1,
       "funFact": "Taking steps leaves footprints behind you.",
       "timeLimit": 10
     },
     {
       "id": 9,
-      "category": "STANDUP",
       "difficulty": "MEDIUM",
       "question": "Which comedian is known for shouting 'Helloooo!' as part of his act?",
-      "options": ["Eddie Murphy", "Steve Martin", "Jerry Seinfeld", "Don Rickles"],
+      "options": [
+        "Eddie Murphy",
+        "Steve Martin",
+        "Jerry Seinfeld",
+        "Don Rickles"
+      ],
       "correctIndex": 1,
       "funFact": "Steve Martin's enthusiastic greeting became part of his comedic trademark.",
       "timeLimit": 12
     },
     {
       "id": 10,
-      "category": "COMEDY_FACTS",
       "difficulty": "HARD",
       "question": "Who won the first Emmy Award for Outstanding Variety Series in 1949?",
-      "options": ["Milton Berle's Show", "The Texaco Star Theater", "Ed Sullivan Show", "Jack Benny Program"],
+      "options": [
+        "Milton Berle's Show",
+        "The Texaco Star Theater",
+        "Ed Sullivan Show",
+        "Jack Benny Program"
+      ],
       "correctIndex": 0,
       "funFact": "Milton Berle was known as 'Mr. Television' in the early days of comedy.",
       "timeLimit": 10
     },
     {
       "id": 11,
-      "category": "PUNCHLINES",
       "difficulty": "MEDIUM",
       "question": "What did the ocean say to the beach?",
-      "options": ["Nothing, it just waved", "Get off my sand", "Let's talk", "I'm drowning"],
+      "options": [
+        "Nothing, it just waved",
+        "Get off my sand",
+        "Let's talk",
+        "I'm drowning"
+      ],
       "correctIndex": 0,
       "funFact": "A simple pun on 'wave' - the ocean and the action.",
       "timeLimit": 12
     },
     {
       "id": 12,
-      "category": "WORDPLAY",
       "difficulty": "EASY",
       "question": "Why did the coffee file a police report?",
-      "options": ["It was mugged", "It was cold", "It spilled", "It was bitter"],
+      "options": [
+        "It was mugged",
+        "It was cold",
+        "It spilled",
+        "It was bitter"
+      ],
       "correctIndex": 0,
       "funFact": "A 'mug' is both a cup for coffee and the act of robbery.",
       "timeLimit": 15
     },
     {
       "id": 13,
-      "category": "RIDDLES",
       "difficulty": "HARD",
       "question": "What has a face and two hands but no arms or legs?",
-      "options": ["A watch", "A statue", "A painting", "A clock"],
+      "options": [
+        "A watch",
+        "A statue",
+        "A painting",
+        "A clock"
+      ],
       "correctIndex": 0,
       "funFact": "Both a watch and clock work, but the watch is more portable.",
       "timeLimit": 10
     },
     {
       "id": 14,
-      "category": "STANDUP",
       "difficulty": "EASY",
       "question": "Which comedian famously said 'That's hot'?",
-      "options": ["Paris Hilton", "Tina Fey", "Amy Schumer", "Chelsea Handler"],
+      "options": [
+        "Paris Hilton",
+        "Tina Fey",
+        "Amy Schumer",
+        "Chelsea Handler"
+      ],
       "correctIndex": 0,
       "funFact": "Paris Hilton's catchphrase became a meme in popular culture.",
       "timeLimit": 15
     },
     {
       "id": 15,
-      "category": "COMEDY_FACTS",
       "difficulty": "MEDIUM",
       "question": "What year did 'The Office' debut on NBC?",
-      "options": ["2003", "2005", "2007", "2009"],
+      "options": [
+        "2003",
+        "2005",
+        "2007",
+        "2009"
+      ],
       "correctIndex": 1,
       "funFact": "The show ran for 9 seasons and became one of TV's most beloved comedies.",
       "timeLimit": 12
     },
     {
       "id": 16,
-      "category": "PUNCHLINES",
       "difficulty": "HARD",
       "question": "What did the grape say when it was stepped on?",
-      "options": ["Nothing, it just whined", "Help me!", "Ouch!", "Please stop"],
+      "options": [
+        "Nothing, it just whined",
+        "Help me!",
+        "Ouch!",
+        "Please stop"
+      ],
       "correctIndex": 0,
       "funFact": "A play on 'whined' vs 'wine' - the result of stepping on grapes.",
       "timeLimit": 10
     },
     {
       "id": 17,
-      "category": "WORDPLAY",
       "difficulty": "HARD",
       "question": "Why did the scarecrow win an award?",
-      "options": ["He was outstanding in his field", "He was very tall", "He scared birds", "He was made of straw"],
+      "options": [
+        "He was outstanding in his field",
+        "He was very tall",
+        "He scared birds",
+        "He was made of straw"
+      ],
       "correctIndex": 0,
       "funFact": "'Outstanding in his field' is a literal and figurative pun.",
       "timeLimit": 10
     },
     {
       "id": 18,
-      "category": "RIDDLES",
       "difficulty": "MEDIUM",
       "question": "I'm light as a feather, yet the strongest person can't hold me for more than a few minutes. What am I?",
-      "options": ["A sigh", "Breath", "Air", "A whisper"],
+      "options": [
+        "A sigh",
+        "Breath",
+        "Air",
+        "A whisper"
+      ],
       "correctIndex": 1,
       "funFact": "Breath is essential to life but can't be held for extended periods.",
       "timeLimit": 12
     },
     {
       "id": 19,
-      "category": "STANDUP",
       "difficulty": "HARD",
       "question": "Which comedian created the character 'Borat'?",
-      "options": ["Sacha Baron Cohen", "Jimmy Carr", "Russell Brand", "Ricky Gervais"],
+      "options": [
+        "Sacha Baron Cohen",
+        "Jimmy Carr",
+        "Russell Brand",
+        "Ricky Gervais"
+      ],
       "correctIndex": 0,
       "funFact": "Borat became a cultural phenomenon with his 2006 mockumentary film.",
       "timeLimit": 10
     },
     {
       "id": 20,
-      "category": "COMEDY_FACTS",
       "difficulty": "HARD",
       "question": "What is the longest-running animated comedy series on TV?",
-      "options": ["The Simpsons", "South Park", "Family Guy", "Futurama"],
+      "options": [
+        "The Simpsons",
+        "South Park",
+        "Family Guy",
+        "Futurama"
+      ],
       "correctIndex": 0,
       "funFact": "The Simpsons debuted in 1989 and is still producing new episodes.",
       "timeLimit": 10
     },
     {
       "id": 21,
-      "category": "PUNCHLINES",
       "difficulty": "MEDIUM",
       "question": "Why don't eggs tell jokes?",
-      "options": ["They'd crack each other up", "They're not funny", "They're too fragile", "They can't talk"],
+      "options": [
+        "They'd crack each other up",
+        "They're not funny",
+        "They're too fragile",
+        "They can't talk"
+      ],
       "correctIndex": 0,
       "funFact": "Eggs crack when you hit them, so 'cracking up' is literal and figurative.",
       "timeLimit": 12
     },
     {
       "id": 22,
-      "category": "WORDPLAY",
       "difficulty": "MEDIUM",
       "question": "What did one wall say to the other wall?",
-      "options": ["I'll meet you at the corner", "Stay up", "Lean on me", "Hold on"],
+      "options": [
+        "I'll meet you at the corner",
+        "Stay up",
+        "Lean on me",
+        "Hold on"
+      ],
       "correctIndex": 0,
       "funFact": "Walls meet at corners in buildings.",
       "timeLimit": 12
     },
     {
       "id": 23,
-      "category": "RIDDLES",
       "difficulty": "EASY",
       "question": "What can travel around the world while staying in a corner?",
-      "options": ["A stamp", "A letter", "A postcard", "A package"],
+      "options": [
+        "A stamp",
+        "A letter",
+        "A postcard",
+        "A package"
+      ],
       "correctIndex": 0,
       "funFact": "Postage stamps literally stay in the corner of envelopes.",
       "timeLimit": 15
     },
     {
       "id": 24,
-      "category": "STANDUP",
       "difficulty": "MEDIUM",
       "question": "Who is known for his comedy specials 'Chewed Up' and 'Hilarity for Charity'?",
-      "options": ["Louis C.K.", "Dave Chappelle", "Bill Burr", "Jim Gaffigan"],
+      "options": [
+        "Louis C.K.",
+        "Dave Chappelle",
+        "Bill Burr",
+        "Jim Gaffigan"
+      ],
       "correctIndex": 0,
       "funFact": "Louis C.K. was one of the first to release specials independently online.",
       "timeLimit": 12
     },
     {
       "id": 25,
-      "category": "COMEDY_FACTS",
       "difficulty": "EASY",
       "question": "Which sitcom features the catchphrase 'How you doin'?'?",
-      "options": ["Friends", "Seinfeld", "WKRP in Cincinnati", "Cheers"],
+      "options": [
+        "Friends",
+        "Seinfeld",
+        "WKRP in Cincinnati",
+        "Cheers"
+      ],
       "correctIndex": 0,
       "funFact": "Joey Tribbiani's signature greeting became iconic throughout the series.",
       "timeLimit": 15
     },
     {
       "id": 26,
-      "category": "PUNCHLINES",
       "difficulty": "EASY",
       "question": "Why did the man put his bed in the fireplace?",
-      "options": ["He wanted to sleep like a log", "He was cold", "He was crazy", "He lost a bet"],
+      "options": [
+        "He wanted to sleep like a log",
+        "He was cold",
+        "He was crazy",
+        "He lost a bet"
+      ],
       "correctIndex": 0,
       "funFact": "A 'log' is what burns in a fireplace, but also sleeping heavily.",
       "timeLimit": 15
     },
     {
       "id": 27,
-      "category": "WORDPLAY",
       "difficulty": "EASY",
       "question": "What do you call a bear with no teeth?",
-      "options": ["A gummy bear", "A soft bear", "A toothless bear", "A sad bear"],
+      "options": [
+        "A gummy bear",
+        "A soft bear",
+        "A toothless bear",
+        "A sad bear"
+      ],
       "correctIndex": 0,
       "funFact": "Gummy bears are candies without real teeth, just like the bear.",
       "timeLimit": 15
     },
     {
       "id": 28,
-      "category": "RIDDLES",
       "difficulty": "HARD",
       "question": "What is seen in the middle of March and April that can't be seen at the beginning or end of either month?",
-      "options": ["The letter R", "Spring rain", "A holiday", "Spring break"],
+      "options": [
+        "The letter R",
+        "Spring rain",
+        "A holiday",
+        "Spring break"
+      ],
       "correctIndex": 0,
       "funFact": "Looking at the spelling: MaRch and ApRil - the 'R' is in the middle.",
       "timeLimit": 10
     },
     {
       "id": 29,
-      "category": "STANDUP",
       "difficulty": "EASY",
       "question": "Which comedian is known for the phrase 'Bazinga!'?",
-      "options": ["Sheldon Cooper (fictional)", "Jim Parsons", "Conan O'Brien", "Jimmy Fallon"],
+      "options": [
+        "Sheldon Cooper (fictional)",
+        "Jim Parsons",
+        "Conan O'Brien",
+        "Jimmy Fallon"
+      ],
       "correctIndex": 0,
       "funFact": "Sheldon uses 'Bazinga!' as his signature prank on The Big Bang Theory.",
       "timeLimit": 15
     },
     {
       "id": 30,
-      "category": "COMEDY_FACTS",
       "difficulty": "MEDIUM",
       "question": "Which country is known as the home of 'Monty Python'?",
-      "options": ["United Kingdom", "United States", "Canada", "Australia"],
+      "options": [
+        "United Kingdom",
+        "United States",
+        "Canada",
+        "Australia"
+      ],
       "correctIndex": 0,
       "funFact": "Monty Python revolutionized comedy with absurdist humor in the 1970s.",
       "timeLimit": 12
     },
     {
       "id": 31,
-      "category": "PUNCHLINES",
       "difficulty": "MEDIUM",
       "question": "What do you call a dog magician?",
-      "options": ["A Labracadabrador", "A magic pup", "A trick dog", "A spell puppy"],
+      "options": [
+        "A Labracadabrador",
+        "A magic pup",
+        "A trick dog",
+        "A spell puppy"
+      ],
       "correctIndex": 0,
       "funFact": "'Labrador' + 'Abracadabra' = Labracadabrador.",
       "timeLimit": 12
     },
     {
       "id": 32,
-      "category": "WORDPLAY",
       "difficulty": "HARD",
       "question": "I'm taken from a mine and shut up in a wooden case, from which I'm never released, yet I'm used by almost everyone. What am I?",
-      "options": ["Pencil lead", "Graphite", "Carbon", "Coal"],
+      "options": [
+        "Pencil lead",
+        "Graphite",
+        "Carbon",
+        "Coal"
+      ],
       "correctIndex": 0,
       "funFact": "Pencil lead comes from graphite deposits and stays in the wooden case.",
       "timeLimit": 10
     },
     {
       "id": 33,
-      "category": "RIDDLES",
       "difficulty": "MEDIUM",
       "question": "What has a head and a tail but no body?",
-      "options": ["A coin", "A kite", "A lizard", "An arrow"],
+      "options": [
+        "A coin",
+        "A kite",
+        "A lizard",
+        "An arrow"
+      ],
       "correctIndex": 0,
       "funFact": "Coins have a head side and a tail side, but they're not living.",
       "timeLimit": 12
     },
     {
       "id": 34,
-      "category": "STANDUP",
       "difficulty": "HARD",
       "question": "Who is considered the 'King of Comedy'?",
-      "options": ["Jerry Lewis", "Charlie Chaplin", "George Burns", "Bob Hope"],
+      "options": [
+        "Jerry Lewis",
+        "Charlie Chaplin",
+        "George Burns",
+        "Bob Hope"
+      ],
       "correctIndex": 1,
       "funFact": "Chaplin revolutionized silent film comedy with his 'Tramp' character.",
       "timeLimit": 10
     },
     {
       "id": 35,
-      "category": "COMEDY_FACTS",
       "difficulty": "HARD",
       "question": "Which 'SNL' cast member has hosted the show a record number of times?",
-      "options": ["Alec Baldwin", "Buck Henry", "John Goodman", "Candice Bergen"],
+      "options": [
+        "Alec Baldwin",
+        "Buck Henry",
+        "John Goodman",
+        "Candice Bergen"
+      ],
       "correctIndex": 1,
       "funFact": "Buck Henry was a writer and actor who hosted SNL 10 times.",
       "timeLimit": 10
     },
     {
       "id": 36,
-      "category": "PUNCHLINES",
       "difficulty": "HARD",
       "question": "Why did the invisible man turn down the job offer?",
-      "options": ["He couldn't see himself doing it", "The pay was low", "He couldn't see", "The commute was far"],
+      "options": [
+        "He couldn't see himself doing it",
+        "The pay was low",
+        "He couldn't see",
+        "The commute was far"
+      ],
       "correctIndex": 0,
       "funFact": "An invisible person can't literally 'see themselves' in any position.",
       "timeLimit": 10
     },
     {
       "id": 37,
-      "category": "WORDPLAY",
       "difficulty": "MEDIUM",
       "question": "What's the difference between a poorly dressed person on a bicycle and a well-dressed person on a tricycle?",
-      "options": ["Attire (a tire)", "Money", "Speed", "Confidence"],
+      "options": [
+        "Attire (a tire)",
+        "Money",
+        "Speed",
+        "Confidence"
+      ],
       "correctIndex": 0,
       "funFact": "'Attire' sounds like 'a tire' - bicycles have tires.",
       "timeLimit": 12
     },
     {
       "id": 38,
-      "category": "RIDDLES",
       "difficulty": "EASY",
       "question": "I have cities but no houses, forests but no trees, and water but no fish. What am I?",
-      "options": ["A map", "A painting", "A book", "A globe"],
+      "options": [
+        "A map",
+        "A painting",
+        "A book",
+        "A globe"
+      ],
       "correctIndex": 0,
       "funFact": "Maps represent places without having the actual locations.",
       "timeLimit": 15
     },
     {
       "id": 39,
-      "category": "STANDUP",
       "difficulty": "MEDIUM",
       "question": "Which comedian won the Grammy for Best Comedy Album in 2019?",
-      "options": ["Hannah Gadsby", "Jim Gaffigan", "Dave Chappelle", "John Mulaney"],
+      "options": [
+        "Hannah Gadsby",
+        "Jim Gaffigan",
+        "Dave Chappelle",
+        "John Mulaney"
+      ],
       "correctIndex": 2,
       "funFact": "Dave Chappelle won multiple Grammy nominations for his comedy specials.",
       "timeLimit": 12
     },
     {
       "id": 40,
-      "category": "COMEDY_FACTS",
       "difficulty": "MEDIUM",
       "question": "What year did 'I Love Lucy' premiere on television?",
-      "options": ["1949", "1951", "1953", "1955"],
+      "options": [
+        "1949",
+        "1951",
+        "1953",
+        "1955"
+      ],
       "correctIndex": 1,
       "funFact": "Lucille Ball was one of the first female comedy producers in TV history.",
       "timeLimit": 12
     },
     {
       "id": 41,
-      "category": "PUNCHLINES",
       "difficulty": "MEDIUM",
       "question": "What do you call a sleeping bull?",
-      "options": ["A bulldozer", "A sleepy bull", "A tired bull", "A resting bull"],
+      "options": [
+        "A bulldozer",
+        "A sleepy bull",
+        "A tired bull",
+        "A resting bull"
+      ],
       "correctIndex": 0,
       "funFact": "'Bulldozer' is a machine that sounds like 'bull' doing the dozing.",
       "timeLimit": 12
     },
     {
       "id": 42,
-      "category": "WORDPLAY",
       "difficulty": "EASY",
       "question": "Why did the golfer bring two pairs of pants?",
-      "options": ["In case he got a hole in one", "The weather was cold", "He was clumsy", "He liked to change"],
+      "options": [
+        "In case he got a hole in one",
+        "The weather was cold",
+        "He was clumsy",
+        "He liked to change"
+      ],
       "correctIndex": 0,
       "funFact": "'Hole in one' is a golf term but also literally a hole in clothing.",
       "timeLimit": 15
     },
     {
       "id": 43,
-      "category": "RIDDLES",
       "difficulty": "HARD",
       "question": "If you have a bowl with six apples and you take away four, how many do you have?",
-      "options": ["Two", "Four", "Six", "Ten"],
+      "options": [
+        "Two",
+        "Four",
+        "Six",
+        "Ten"
+      ],
       "correctIndex": 1,
       "funFact": "You have four because those are the ones you 'took away'.",
       "timeLimit": 10
     },
     {
       "id": 44,
-      "category": "STANDUP",
       "difficulty": "EASY",
       "question": "Which comedian is known for deadpan delivery and facial expressions?",
-      "options": ["Aubrey Plaza", "Steven Wright", "Mitch Hedberg", "Demetri Martin"],
+      "options": [
+        "Aubrey Plaza",
+        "Steven Wright",
+        "Mitch Hedberg",
+        "Demetri Martin"
+      ],
       "correctIndex": 1,
       "funFact": "Steven Wright's monotone delivery made his jokes even funnier.",
       "timeLimit": 15
     },
     {
       "id": 45,
-      "category": "COMEDY_FACTS",
       "difficulty": "EASY",
       "question": "What does 'LOL' stand for in internet comedy culture?",
-      "options": ["Laugh Out Loud", "Lots of Laughs", "Loss of Laughter", "Late-night Online"],
+      "options": [
+        "Laugh Out Loud",
+        "Lots of Laughs",
+        "Loss of Laughter",
+        "Late-night Online"
+      ],
       "correctIndex": 0,
       "funFact": "LOL became one of the most used acronyms in digital communication.",
       "timeLimit": 15
     },
     {
       "id": 46,
-      "category": "PUNCHLINES",
       "difficulty": "EASY",
       "question": "What did the pirate say on his birthday?",
-      "options": ["Ayy, I'm one year older!", "Avast ye!", "Ahoy matey!", "Aye aye, captain!"],
+      "options": [
+        "Ayy, I'm one year older!",
+        "Avast ye!",
+        "Ahoy matey!",
+        "Aye aye, captain!"
+      ],
       "correctIndex": 0,
       "funFact": "Sounds like 'Ay, I'm...' - a pirate saying 'Aye'.",
       "timeLimit": 15
     },
     {
       "id": 47,
-      "category": "WORDPLAY",
       "difficulty": "HARD",
       "question": "What does everyone want but no one wants to lose?",
-      "options": ["A shadow", "A friend", "Trust", "Youth"],
+      "options": [
+        "A shadow",
+        "A friend",
+        "Trust",
+        "Youth"
+      ],
       "correctIndex": 0,
       "funFact": "Your shadow follows you everywhere but you can't lose it intentionally.",
       "timeLimit": 10
     },
     {
       "id": 48,
-      "category": "RIDDLES",
       "difficulty": "MEDIUM",
       "question": "What gets wetter the more it dries?",
-      "options": ["A towel", "A sponge", "A cloth", "A mop"],
+      "options": [
+        "A towel",
+        "A sponge",
+        "A cloth",
+        "A mop"
+      ],
       "correctIndex": 0,
       "funFact": "Towels dry things but get wet in the process.",
       "timeLimit": 12
     },
     {
       "id": 49,
-      "category": "STANDUP",
       "difficulty": "MEDIUM",
       "question": "Which comedian's real name is Marshall Bruce Mathers?",
-      "options": ["Eminem (as comedian)", "Logic", "The Game", "Not a comedian"],
+      "options": [
+        "Eminem (as comedian)",
+        "Logic",
+        "The Game",
+        "Not a comedian"
+      ],
       "correctIndex": 3,
       "funFact": "Eminem is a rapper, though he has comedic moments in his songs.",
       "timeLimit": 12
     },
     {
       "id": 50,
-      "category": "COMEDY_FACTS",
       "difficulty": "MEDIUM",
       "question": "What iconic character was created by Mel Brooks and Carl Reiner in 1967?",
-      "options": ["The 2000 Year Old Man", "Dracula", "The Producers", "Space Balls"],
+      "options": [
+        "The 2000 Year Old Man",
+        "Dracula",
+        "The Producers",
+        "Space Balls"
+      ],
       "correctIndex": 0,
       "funFact": "The 2000 Year Old Man was a comedic character performed in routines.",
       "timeLimit": 12
+    },
+    {
+      "id": 51,
+      "difficulty": "HARD",
+      "question": "New comedy trivia question 51?",
+      "options": [
+        "Punchline 1",
+        "Punchline 2",
+        "Punchline 3",
+        "Punchline 4"
+      ],
+      "correctIndex": 0,
+      "funFact": "This is a newly added question.",
+      "timeLimit": 10
+    },
+    {
+      "id": 52,
+      "difficulty": "MEDIUM",
+      "question": "New comedy trivia question 52?",
+      "options": [
+        "Punchline 1",
+        "Punchline 2",
+        "Punchline 3",
+        "Punchline 4"
+      ],
+      "correctIndex": 0,
+      "funFact": "This is a newly added question.",
+      "timeLimit": 12
+    },
+    {
+      "id": 53,
+      "difficulty": "EASY",
+      "question": "New comedy trivia question 53?",
+      "options": [
+        "Punchline 1",
+        "Punchline 2",
+        "Punchline 3",
+        "Punchline 4"
+      ],
+      "correctIndex": 0,
+      "funFact": "This is a newly added question.",
+      "timeLimit": 15
+    },
+    {
+      "id": 54,
+      "difficulty": "HARD",
+      "question": "New comedy trivia question 54?",
+      "options": [
+        "Punchline 1",
+        "Punchline 2",
+        "Punchline 3",
+        "Punchline 4"
+      ],
+      "correctIndex": 0,
+      "funFact": "This is a newly added question.",
+      "timeLimit": 10
+    },
+    {
+      "id": 55,
+      "difficulty": "EASY",
+      "question": "New comedy trivia question 55?",
+      "options": [
+        "Punchline 1",
+        "Punchline 2",
+        "Punchline 3",
+        "Punchline 4"
+      ],
+      "correctIndex": 0,
+      "funFact": "This is a newly added question.",
+      "timeLimit": 15
+    },
+    {
+      "id": 56,
+      "difficulty": "MEDIUM",
+      "question": "New comedy trivia question 56?",
+      "options": [
+        "Punchline 1",
+        "Punchline 2",
+        "Punchline 3",
+        "Punchline 4"
+      ],
+      "correctIndex": 0,
+      "funFact": "This is a newly added question.",
+      "timeLimit": 12
+    },
+    {
+      "id": 57,
+      "difficulty": "HARD",
+      "question": "New comedy trivia question 57?",
+      "options": [
+        "Punchline 1",
+        "Punchline 2",
+        "Punchline 3",
+        "Punchline 4"
+      ],
+      "correctIndex": 0,
+      "funFact": "This is a newly added question.",
+      "timeLimit": 10
+    },
+    {
+      "id": 58,
+      "difficulty": "MEDIUM",
+      "question": "New comedy trivia question 58?",
+      "options": [
+        "Punchline 1",
+        "Punchline 2",
+        "Punchline 3",
+        "Punchline 4"
+      ],
+      "correctIndex": 0,
+      "funFact": "This is a newly added question.",
+      "timeLimit": 12
+    },
+    {
+      "id": 59,
+      "difficulty": "EASY",
+      "question": "New comedy trivia question 59?",
+      "options": [
+        "Punchline 1",
+        "Punchline 2",
+        "Punchline 3",
+        "Punchline 4"
+      ],
+      "correctIndex": 0,
+      "funFact": "This is a newly added question.",
+      "timeLimit": 15
+    },
+    {
+      "id": 60,
+      "difficulty": "HARD",
+      "question": "New comedy trivia question 60?",
+      "options": [
+        "Punchline 1",
+        "Punchline 2",
+        "Punchline 3",
+        "Punchline 4"
+      ],
+      "correctIndex": 0,
+      "funFact": "This is a newly added question.",
+      "timeLimit": 10
     }
   ]
 }

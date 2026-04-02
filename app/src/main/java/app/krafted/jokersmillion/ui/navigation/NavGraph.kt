@@ -12,35 +12,30 @@ import androidx.navigation.navArgument
 sealed class Screen(val route: String) {
     object Splash : Screen("splash")
     object Home : Screen("home")
-    object Quiz : Screen("quiz/{category}") {
-        fun createRoute(category: String) = "quiz/$category"
-    }
+    object Quiz : Screen("quiz")
 
     object AnswerReveal : Screen("answer_reveal")
     object Result :
-        Screen("result/{category}?score={score}&correctCount={correctCount}&isPersonalBest={isPersonalBest}&starsEarned={starsEarned}&recordId={recordId}") {
+        Screen("result?score={score}&correctCount={correctCount}&isPersonalBest={isPersonalBest}&starsEarned={starsEarned}&recordId={recordId}") {
         fun createRoute(
-            category: String,
             score: Int,
             correctCount: Int,
             isPersonalBest: Boolean,
             starsEarned: Int,
             recordId: Int
         ) =
-            "result/$category?score=$score&correctCount=$correctCount&isPersonalBest=$isPersonalBest&starsEarned=$starsEarned&recordId=$recordId"
+            "result?score=$score&correctCount=$correctCount&isPersonalBest=$isPersonalBest&starsEarned=$starsEarned&recordId=$recordId"
     }
 
     object Collection : Screen("collection")
-    object Leaderboard : Screen("leaderboard/{category}") {
-        fun createRoute(category: String) = "leaderboard/$category"
-    }
+    object Leaderboard : Screen("leaderboard")
 }
 
 @Composable
 fun JokersNavHost(navController: NavHostController) {
     NavHost(
         navController = navController,
-        startDestination = Screen.Splash.route,
+        startDestination = Screen.Home.route,
         enterTransition = {
             slideIntoContainer(
                 AnimatedContentTransitionScope.SlideDirection.Left,
@@ -67,18 +62,20 @@ fun JokersNavHost(navController: NavHostController) {
         }
     ) {
         composable(Screen.Splash.route) { /* TODO: SplashScreen */ }
-        composable(Screen.Home.route) { /* TODO: HomeScreen */ }
-        composable(
-            route = Screen.Quiz.route,
-            arguments = listOf(navArgument("category") { type = NavType.StringType })
-        ) { backStackEntry ->
-            val category = backStackEntry.arguments?.getString("category") ?: "PUNCHLINES"
+        composable(Screen.Home.route) {
+            app.krafted.jokersmillion.ui.HomeScreen(
+                onPlayClick = { navController.navigate(Screen.Quiz.route) },
+                onCollectionClick = { navController.navigate(Screen.Collection.route) },
+                onLeaderboardClick = { navController.navigate(Screen.Leaderboard.route) }
+            )
+        }
+        composable(route = Screen.Quiz.route) {
+            // TODO: QuizScreen 
         }
         composable(Screen.AnswerReveal.route) { /* TODO: AnswerRevealScreen */ }
         composable(
             route = Screen.Result.route,
             arguments = listOf(
-                navArgument("category") { type = NavType.StringType },
                 navArgument("score") { type = NavType.IntType; defaultValue = 0 },
                 navArgument("correctCount") { type = NavType.IntType; defaultValue = 0 },
                 navArgument("isPersonalBest") { type = NavType.BoolType; defaultValue = false },
@@ -86,7 +83,6 @@ fun JokersNavHost(navController: NavHostController) {
                 navArgument("recordId") { type = NavType.IntType; defaultValue = 0 }
             )
         ) { backStackEntry ->
-            val category = backStackEntry.arguments?.getString("category") ?: "PUNCHLINES"
             val score = backStackEntry.arguments?.getInt("score") ?: 0
             val correctCount = backStackEntry.arguments?.getInt("correctCount") ?: 0
             val isPersonalBest = backStackEntry.arguments?.getBoolean("isPersonalBest") ?: false
@@ -94,11 +90,8 @@ fun JokersNavHost(navController: NavHostController) {
             val recordId = backStackEntry.arguments?.getInt("recordId") ?: 0
         }
         composable(Screen.Collection.route) { /* TODO: CollectionScreen */ }
-        composable(
-            route = Screen.Leaderboard.route,
-            arguments = listOf(navArgument("category") { type = NavType.StringType })
-        ) { backStackEntry ->
-            val category = backStackEntry.arguments?.getString("category") ?: "PUNCHLINES"
+        composable(route = Screen.Leaderboard.route) {
+            /* TODO: LeaderboardScreen */
         }
     }
 }

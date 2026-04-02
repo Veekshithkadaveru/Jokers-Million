@@ -2,12 +2,12 @@ package app.krafted.jokersmillion.data.questions
 
 object QuestionShuffler {
 
-    fun getSessionQuestions(allQuestions: List<Question>, category: String): List<Question> {
-        return allQuestions
-            .filter { it.category == category }
-            .shuffled()
-            .take(10)
-            .map { shuffleOptions(it) }
+    fun getSessionQuestions(allQuestions: List<Question>): List<Question> {
+        val easy = allQuestions.filter { it.difficulty == "EASY" }.shuffled().take(5)
+        val medium = allQuestions.filter { it.difficulty == "MEDIUM" }.shuffled().take(5)
+        val hard = allQuestions.filter { it.difficulty == "HARD" }.shuffled().take(5)
+
+        return (easy + medium + hard).map { shuffleOptions(it) }
     }
 
     private fun shuffleOptions(q: Question): Question {

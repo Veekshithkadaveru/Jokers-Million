@@ -7,8 +7,7 @@ import androidx.room.Query
 
 @Dao
 interface QuestionDao {
-    @Query("SELECT * FROM questions WHERE category = :category")
-    suspend fun getByCategory(category: String): List<QuestionEntity>
+
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(questions: List<QuestionEntity>)
