@@ -61,7 +61,7 @@ fun JokersNavHost(navController: NavHostController) {
             )
         }
     ) {
-        composable(Screen.Splash.route) { /* TODO: SplashScreen */ }
+        composable(Screen.Splash.route) { }
         composable(Screen.Home.route) {
             app.krafted.jokersmillion.ui.HomeScreen(
                 onPlayClick = { navController.navigate(Screen.Quiz.route) },
@@ -70,9 +70,11 @@ fun JokersNavHost(navController: NavHostController) {
             )
         }
         composable(route = Screen.Quiz.route) {
-            // TODO: QuizScreen 
+            app.krafted.jokersmillion.ui.GameScreen(
+                onBack = { navController.popBackStack() }
+            )
         }
-        composable(Screen.AnswerReveal.route) { /* TODO: AnswerRevealScreen */ }
+        composable(Screen.AnswerReveal.route) { }
         composable(
             route = Screen.Result.route,
             arguments = listOf(
@@ -89,9 +91,8 @@ fun JokersNavHost(navController: NavHostController) {
             val starsEarned = backStackEntry.arguments?.getInt("starsEarned") ?: 0
             val recordId = backStackEntry.arguments?.getInt("recordId") ?: 0
         }
-        composable(Screen.Collection.route) { /* TODO: CollectionScreen */ }
+        composable(Screen.Collection.route) { }
         composable(route = Screen.Leaderboard.route) {
-            /* TODO: LeaderboardScreen */
         }
     }
 }

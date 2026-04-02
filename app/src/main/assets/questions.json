@@ -703,141 +703,141 @@
     {
       "id": 51,
       "difficulty": "HARD",
-      "question": "New comedy trivia question 51?",
+      "question": "Which word becomes shorter when you add two letters to it?",
       "options": [
-        "Punchline 1",
-        "Punchline 2",
-        "Punchline 3",
-        "Punchline 4"
+        "Short",
+        "Brief",
+        "Little",
+        "Narrow"
       ],
       "correctIndex": 0,
-      "funFact": "This is a newly added question.",
+      "funFact": "Adding the letters 'e' and 'r' to 'short' makes it 'shorter'.",
       "timeLimit": 10
     },
     {
       "id": 52,
       "difficulty": "MEDIUM",
-      "question": "New comedy trivia question 52?",
+      "question": "Which comedian created the character Mr. Bean?",
       "options": [
-        "Punchline 1",
-        "Punchline 2",
-        "Punchline 3",
-        "Punchline 4"
+        "Rowan Atkinson",
+        "Ricky Gervais",
+        "Hugh Laurie",
+        "John Cleese"
       ],
       "correctIndex": 0,
-      "funFact": "This is a newly added question.",
+      "funFact": "Rowan Atkinson co-created Mr. Bean and played the character on screen.",
       "timeLimit": 12
     },
     {
       "id": 53,
       "difficulty": "EASY",
-      "question": "New comedy trivia question 53?",
+      "question": "What can travel around the world while staying in a corner?",
       "options": [
-        "Punchline 1",
-        "Punchline 2",
-        "Punchline 3",
-        "Punchline 4"
+        "A stamp",
+        "A suitcase",
+        "A spotlight",
+        "A paper plane"
       ],
       "correctIndex": 0,
-      "funFact": "This is a newly added question.",
+      "funFact": "A stamp stays in the corner of an envelope while it travels around the world.",
       "timeLimit": 15
     },
     {
       "id": 54,
       "difficulty": "HARD",
-      "question": "New comedy trivia question 54?",
+      "question": "In 'Seinfeld', what is Kramer's first name?",
       "options": [
-        "Punchline 1",
-        "Punchline 2",
-        "Punchline 3",
-        "Punchline 4"
+        "Cosmo",
+        "Morty",
+        "Frank",
+        "Newman"
       ],
       "correctIndex": 0,
-      "funFact": "This is a newly added question.",
+      "funFact": "Kramer's first name, Cosmo, is revealed later in the series.",
       "timeLimit": 10
     },
     {
       "id": 55,
       "difficulty": "EASY",
-      "question": "New comedy trivia question 55?",
+      "question": "Why did the scarecrow win an award?",
       "options": [
-        "Punchline 1",
-        "Punchline 2",
-        "Punchline 3",
-        "Punchline 4"
+        "He scared away every bird",
+        "He was outstanding in his field",
+        "He wore the fanciest hat",
+        "He made the judges laugh"
       ],
-      "correctIndex": 0,
-      "funFact": "This is a newly added question.",
+      "correctIndex": 1,
+      "funFact": "The joke plays on 'outstanding' meaning both excellent and literally standing outside.",
       "timeLimit": 15
     },
     {
       "id": 56,
       "difficulty": "MEDIUM",
-      "question": "New comedy trivia question 56?",
+      "question": "Which comedian voiced the Genie in Disney's 'Aladdin'?",
       "options": [
-        "Punchline 1",
-        "Punchline 2",
-        "Punchline 3",
-        "Punchline 4"
+        "Robin Williams",
+        "Billy Crystal",
+        "Jim Carrey",
+        "Mike Myers"
       ],
       "correctIndex": 0,
-      "funFact": "This is a newly added question.",
+      "funFact": "Robin Williams's rapid-fire improvised lines helped make the Genie unforgettable.",
       "timeLimit": 12
     },
     {
       "id": 57,
       "difficulty": "HARD",
-      "question": "New comedy trivia question 57?",
+      "question": "Which member of Monty Python was born in the United States?",
       "options": [
-        "Punchline 1",
-        "Punchline 2",
-        "Punchline 3",
-        "Punchline 4"
+        "Eric Idle",
+        "John Cleese",
+        "Terry Gilliam",
+        "Michael Palin"
       ],
-      "correctIndex": 0,
-      "funFact": "This is a newly added question.",
+      "correctIndex": 2,
+      "funFact": "Terry Gilliam was born in Minneapolis before becoming part of the British comedy troupe.",
       "timeLimit": 10
     },
     {
       "id": 58,
       "difficulty": "MEDIUM",
-      "question": "New comedy trivia question 58?",
+      "question": "Which improv comedy show is built around performers making up scenes on the spot?",
       "options": [
-        "Punchline 1",
-        "Punchline 2",
-        "Punchline 3",
-        "Punchline 4"
+        "Whose Line Is It Anyway?",
+        "30 Rock",
+        "Veep",
+        "The Office"
       ],
       "correctIndex": 0,
-      "funFact": "This is a newly added question.",
+      "funFact": "Whose Line Is It Anyway? made improvisation games a TV staple.",
       "timeLimit": 12
     },
     {
       "id": 59,
       "difficulty": "EASY",
-      "question": "New comedy trivia question 59?",
+      "question": "What are the four suits in a standard Western deck?",
       "options": [
-        "Punchline 1",
-        "Punchline 2",
-        "Punchline 3",
-        "Punchline 4"
+        "Hearts, Diamonds, Clubs, Spades",
+        "Hearts, Stars, Clubs, Crowns",
+        "Diamonds, Clubs, Arrows, Spades",
+        "Hearts, Diamonds, Swords, Shields"
       ],
       "correctIndex": 0,
-      "funFact": "This is a newly added question.",
+      "funFact": "The standard deck uses four French suits: hearts, diamonds, clubs, and spades.",
       "timeLimit": 15
     },
     {
       "id": 60,
       "difficulty": "HARD",
-      "question": "New comedy trivia question 60?",
+      "question": "What is the title of Mel Brooks's 1974 spoof of classic horror films?",
       "options": [
-        "Punchline 1",
-        "Punchline 2",
-        "Punchline 3",
-        "Punchline 4"
+        "Blazing Saddles",
+        "Young Frankenstein",
+        "High Anxiety",
+        "Spaceballs"
       ],
-      "correctIndex": 0,
-      "funFact": "This is a newly added question.",
+      "correctIndex": 1,
+      "funFact": "Young Frankenstein was filmed in black and white to echo the old Universal monster movies it parodied.",
       "timeLimit": 10
     }
   ]

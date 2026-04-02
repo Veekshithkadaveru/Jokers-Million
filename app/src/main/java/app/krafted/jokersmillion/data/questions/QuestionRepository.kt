@@ -11,6 +11,26 @@ class QuestionRepository(
     private val questionDao: QuestionDao
 ) {
     suspend fun loadQuestions(): List<Question> {
+        val assetQuestions = loadQuestionsFromAssets()
+        syncCache(assetQuestions)
+        return assetQuestions
+    }
+
+    suspend fun loadAll(): List<Question> = loadQuestions()
+
+    private suspend fun syncCache(assetQuestions: List<Question>) {
+        val normalizedAssets = assetQuestions.sortedBy { it.id }
+        val normalizedCache = questionDao.getAllQuestions()
+            .map { it.toQuestion() }
+            .sortedBy { it.id }
+
+        if (normalizedCache != normalizedAssets) {
+            questionDao.clearAll()
+            questionDao.insertAll(normalizedAssets.map { it.toEntity() })
+        }
+    }
+
+    private fun loadQuestionsFromAssets(): List<Question> {
         val json = try {
             context.assets.open("questions.json").bufferedReader().use { it.readText() }
         } catch (e: Exception) {
@@ -26,18 +46,7 @@ class QuestionRepository(
 
         require(parsed.questions.isNotEmpty()) { "Question bank is empty" }
 
-        val cached = questionDao.getAllQuestions()
-        if (cached.size != parsed.questions.size) {
-            questionDao.insertAll(parsed.questions.map { it.toEntity() })
-        }
-
         return parsed.questions
-    }
-
-    suspend fun loadAll(): List<Question> {
-        val cached = questionDao.getAllQuestions()
-        if (cached.isNotEmpty()) return cached.map { it.toQuestion() }
-        return loadQuestions()
     }
 }
 

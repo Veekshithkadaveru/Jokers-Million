@@ -15,22 +15,39 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+data class Lifelines(
+    val fiftyFifty: Boolean = true,
+    val askFriend: Boolean = true,
+    val audiencePoll: Boolean = true
+)
+
+data class AudiencePollResult(
+    val percentages: List<Int>
+)
+
 enum class JokerState { IDLE, HAPPY, SAD, TIMEOUT }
 
+enum class AnswerPhase { QUESTION, SELECTED, REVEALED }
 
 data class QuizUiState(
     val questions: List<Question> = emptyList(),
     val currentIndex: Int = 0,
     val selectedAnswer: Int? = null,
-    val isAnswerRevealed: Boolean = false,
-    val score: Int = 0,
+    val answerPhase: AnswerPhase = AnswerPhase.QUESTION,
+    val prizeMoney: Long = 0,
+    val securedMoney: Long = 0,
     val correctCount: Int = 0,
-    val sessionComplete: Boolean = false,
+    val lifelines: Lifelines = Lifelines(),
+    val fiftyFiftyRemaining: List<Int> = emptyList(),
+    val audiencePollResult: AudiencePollResult? = null,
+    val phoneFriendResponse: String = "",
+    val showPhoneDialog: Boolean = false,
     val jokerState: JokerState = JokerState.IDLE,
+    val sessionComplete: Boolean = false,
+    val isVictory: Boolean = false,
     val isPersonalBest: Boolean = false,
     val starsEarned: Int = 0,
     val timerKey: Int = 0,
-    val lastScoreRecordId: Int = 0,
     val loadError: Boolean = false
 )
 
@@ -45,6 +62,12 @@ class QuizViewModel(
 
     private var playerName: String = ""
 
+    val prizeLadder = listOf(
+        100L, 200L, 300L, 500L, 1000L,
+        2000L, 4000L, 8000L, 16000L, 32000L,
+        64000L, 125000L, 250000L, 500000L, 1000000L
+    )
+
     fun startSession(name: String = "") {
         playerName = name
         _uiState.value = QuizUiState()
@@ -53,57 +76,75 @@ class QuizViewModel(
                 val allQuestions = repository.loadAll()
                 val questions = QuestionShuffler.getSessionQuestions(allQuestions)
                 _uiState.value = QuizUiState(questions = questions, timerKey = 1)
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 _uiState.update { it.copy(loadError = true) }
             }
         }
     }
 
-    fun currentTimeLimit(): Int {
+    fun getCurrentQuestion(): Question? {
         val state = _uiState.value
-        return state.questions.getOrNull(state.currentIndex)?.timeLimit ?: 15
+        return state.questions.getOrNull(state.currentIndex)
     }
 
     fun onAnswerSelected(index: Int) {
         val state = _uiState.value
-        if (state.selectedAnswer != null || state.sessionComplete) return
-
-        val currentQuestion = state.questions[state.currentIndex]
-        val isCorrect = index == currentQuestion.correctIndex
-        val points = if (isCorrect) {
-            when (currentQuestion.difficulty) {
-                "EASY" -> 10
-                "MEDIUM" -> 20
-                "HARD" -> 30
-                else -> 10
-            }
-        } else 0
-
-        _uiState.update {
-            it.copy(
-                selectedAnswer = index,
-                score = it.score + points,
-                correctCount = if (isCorrect) it.correctCount + 1 else it.correctCount,
-                jokerState = if (isCorrect) JokerState.HAPPY else JokerState.SAD,
-                sessionComplete = !isCorrect
-            )
-        }
-
-        if (!isCorrect) {
-            onSessionComplete()
-        }
+        if (state.selectedAnswer != null || state.sessionComplete || state.answerPhase != AnswerPhase.QUESTION) return
+        _uiState.update { it.copy(selectedAnswer = index, answerPhase = AnswerPhase.SELECTED) }
     }
 
     fun onRevealAnswer() {
-        _uiState.update { it.copy(isAnswerRevealed = true) }
+        val state = _uiState.value
+        if (state.selectedAnswer == null || state.answerPhase != AnswerPhase.SELECTED) return
+
+        val currentQuestion = getCurrentQuestion() ?: return
+        val isCorrect = state.selectedAnswer == currentQuestion.correctIndex
+
+        if (isCorrect) {
+            val rungReached = state.currentIndex + 1
+            val updatedPrize = prizeLadder[rungReached - 1]
+            val updatedSecuredMoney = when (rungReached) {
+                5 -> 1000L
+                10 -> 32000L
+                else -> state.securedMoney
+            }
+
+            _uiState.update {
+                it.copy(
+                    answerPhase = AnswerPhase.REVEALED,
+                    jokerState = JokerState.HAPPY,
+                    prizeMoney = updatedPrize,
+                    securedMoney = updatedSecuredMoney,
+                    correctCount = rungReached
+                )
+            }
+
+            if (rungReached >= state.questions.size) {
+                onSessionComplete(victory = true, finalPrize = updatedPrize)
+            }
+        } else {
+            _uiState.update {
+                it.copy(
+                    answerPhase = AnswerPhase.REVEALED,
+                    jokerState = JokerState.SAD,
+                    prizeMoney = it.securedMoney
+                )
+            }
+            onSessionComplete(victory = false, finalPrize = state.securedMoney)
+        }
     }
 
     fun onNextQuestion() {
         val state = _uiState.value
-        val nextIndex = state.currentIndex + 1
+        if (state.answerPhase != AnswerPhase.REVEALED || state.sessionComplete) return
 
+        val currentQuestion = getCurrentQuestion() ?: return
+        val isCorrect = state.selectedAnswer == currentQuestion.correctIndex
+        if (!isCorrect) return
+
+        val nextIndex = state.currentIndex + 1
         if (nextIndex >= state.questions.size) {
-            onSessionComplete()
+            onSessionComplete(victory = true, finalPrize = state.prizeMoney)
             return
         }
 
@@ -111,8 +152,12 @@ class QuizViewModel(
             it.copy(
                 currentIndex = nextIndex,
                 selectedAnswer = null,
-                isAnswerRevealed = false,
+                answerPhase = AnswerPhase.QUESTION,
+                audiencePollResult = null,
+                phoneFriendResponse = "",
+                showPhoneDialog = false,
                 jokerState = JokerState.IDLE,
+                fiftyFiftyRemaining = emptyList(),
                 timerKey = it.timerKey + 1
             )
         }
@@ -120,38 +165,138 @@ class QuizViewModel(
 
     fun onTimerExpired() {
         val state = _uiState.value
-        if (state.selectedAnswer != null) return
-        _uiState.update { it.copy(selectedAnswer = -1, jokerState = JokerState.TIMEOUT) }
+        if (state.selectedAnswer != null || state.sessionComplete) return
+
+        _uiState.update {
+            it.copy(
+                selectedAnswer = -1,
+                answerPhase = AnswerPhase.REVEALED,
+                jokerState = JokerState.TIMEOUT,
+                prizeMoney = it.securedMoney
+            )
+        }
+        onSessionComplete(victory = false, finalPrize = state.securedMoney)
     }
 
-    private fun onSessionComplete() {
+    fun useFiftyFifty() {
+        val state = _uiState.value
+        if (!state.lifelines.fiftyFifty || state.selectedAnswer != null || state.fiftyFiftyRemaining.isNotEmpty()) return
+
+        val currentQuestion = getCurrentQuestion() ?: return
+        val wrongIndices = currentQuestion.options.indices
+            .filter { it != currentQuestion.correctIndex }
+            .shuffled()
+            .take(2)
+
+        _uiState.update {
+            it.copy(
+                lifelines = it.lifelines.copy(fiftyFifty = false),
+                fiftyFiftyRemaining = wrongIndices
+            )
+        }
+    }
+
+    fun useAskFriend() {
+        val state = _uiState.value
+        if (!state.lifelines.askFriend || state.selectedAnswer != null) return
+
+        val currentQuestion = getCurrentQuestion() ?: return
+        val correctOption = currentQuestion.options[currentQuestion.correctIndex]
+        val confidence = when (currentQuestion.difficulty) {
+            "EASY" -> "I'm pretty sure"
+            "MEDIUM" -> "I think"
+            else -> "My best guess is"
+        }
+
+        _uiState.update {
+            it.copy(
+                lifelines = it.lifelines.copy(askFriend = false),
+                phoneFriendResponse = "$confidence \"$correctOption.\"",
+                showPhoneDialog = true
+            )
+        }
+    }
+
+    fun dismissPhoneDialog() {
+        _uiState.update { it.copy(showPhoneDialog = false) }
+    }
+
+    fun useAudiencePoll() {
+        val state = _uiState.value
+        if (!state.lifelines.audiencePoll || state.selectedAnswer != null) return
+
+        val currentQuestion = getCurrentQuestion() ?: return
+        val percentages = generateAudiencePercentages(currentQuestion.correctIndex)
+
+        _uiState.update {
+            it.copy(
+                lifelines = it.lifelines.copy(audiencePoll = false),
+                audiencePollResult = AudiencePollResult(percentages)
+            )
+        }
+    }
+
+    fun clearAudiencePoll() {
+        _uiState.update { it.copy(audiencePollResult = null) }
+    }
+
+    fun resetSession() {
+        _uiState.value = QuizUiState()
+    }
+
+    private fun generateAudiencePercentages(correctIndex: Int): List<Int> {
+        val correctPercentage = (62..84).random()
+        val remaining = 100 - correctPercentage
+        val others = mutableListOf<Int>()
+        var allocated = 0
+
+        for (i in 0 until 3) {
+            val min = 1
+            val max = remaining - allocated - (2 - i)
+            val value = if (max > min) (min..max).random() else min
+            others.add(value)
+            allocated += value
+        }
+
+        others[2] += remaining - allocated
+
+        val result = MutableList(4) { 0 }
+        result[correctIndex] = correctPercentage
+        var otherIndex = 0
+        for (i in 0..3) {
+            if (i != correctIndex) {
+                result[i] = others[otherIndex++]
+            }
+        }
+        return result
+    }
+
+    private fun onSessionComplete(victory: Boolean, finalPrize: Long) {
         viewModelScope.launch {
             val state = _uiState.value
-            val stars = calculateStars(state.correctCount)
+            val finalCorrectCount = if (victory) state.questions.size else state.correctCount
+            val stars = calculateStars(finalCorrectCount)
 
             var isPersonalBest = false
-            var recordId = 0L
-
             try {
                 val currentProgress = progressDao.getProgress()
-                isPersonalBest = state.score > (currentProgress?.bestScore ?: 0)
-                val persistedStars = maxOf(currentProgress?.stars ?: 0, stars)
+                isPersonalBest = finalPrize > (currentProgress?.bestScore ?: 0)
 
                 progressDao.upsert(
                     PlayerProgress(
                         id = 1,
-                        stars = persistedStars,
-                        bestScore = maxOf(currentProgress?.bestScore ?: 0, state.score),
-                        maxCorrect = maxOf(currentProgress?.maxCorrect ?: 0, state.correctCount),
+                        stars = maxOf(currentProgress?.stars ?: 0, stars),
+                        bestScore = maxOf(currentProgress?.bestScore ?: 0, finalPrize.toInt()),
+                        maxCorrect = maxOf(currentProgress?.maxCorrect ?: 0, finalCorrectCount),
                         attempts = (currentProgress?.attempts ?: 0) + 1,
-                        wins = (currentProgress?.wins ?: 0) + if (state.correctCount == 15) 1 else 0
+                        wins = (currentProgress?.wins ?: 0) + if (victory) 1 else 0
                     )
                 )
 
-                recordId = scoreDao.insert(
+                scoreDao.insert(
                     ScoreRecord(
-                        score = state.score,
-                        correctCount = state.correctCount,
+                        score = finalPrize.toInt(),
+                        correctCount = finalCorrectCount,
                         playerName = playerName
                     )
                 )
@@ -160,17 +305,14 @@ class QuizViewModel(
 
             _uiState.update {
                 it.copy(
+                    prizeMoney = finalPrize,
                     sessionComplete = true,
+                    isVictory = victory,
                     isPersonalBest = isPersonalBest,
-                    starsEarned = stars,
-                    lastScoreRecordId = recordId.toInt()
+                    starsEarned = stars
                 )
             }
         }
-    }
-
-    fun resetSession() {
-        _uiState.value = QuizUiState()
     }
 
     companion object {
