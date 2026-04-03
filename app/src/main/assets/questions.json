@@ -729,20 +729,6 @@
       "timeLimit": 12
     },
     {
-      "id": 53,
-      "difficulty": "EASY",
-      "question": "What can travel around the world while staying in a corner?",
-      "options": [
-        "A stamp",
-        "A suitcase",
-        "A spotlight",
-        "A paper plane"
-      ],
-      "correctIndex": 0,
-      "funFact": "A stamp stays in the corner of an envelope while it travels around the world.",
-      "timeLimit": 15
-    },
-    {
       "id": 54,
       "difficulty": "HARD",
       "question": "In 'Seinfeld', what is Kramer's first name?",
@@ -755,20 +741,6 @@
       "correctIndex": 0,
       "funFact": "Kramer's first name, Cosmo, is revealed later in the series.",
       "timeLimit": 10
-    },
-    {
-      "id": 55,
-      "difficulty": "EASY",
-      "question": "Why did the scarecrow win an award?",
-      "options": [
-        "He scared away every bird",
-        "He was outstanding in his field",
-        "He wore the fanciest hat",
-        "He made the judges laugh"
-      ],
-      "correctIndex": 1,
-      "funFact": "The joke plays on 'outstanding' meaning both excellent and literally standing outside.",
-      "timeLimit": 15
     },
     {
       "id": 56,

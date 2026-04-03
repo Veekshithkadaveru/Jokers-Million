@@ -186,6 +186,7 @@ fun GameScreen(
                     onUseAskFriend = { viewModel.useAskFriend() },
                     onUseAudiencePoll = { viewModel.useAudiencePoll() },
                     onTimerExpired = { viewModel.onTimerExpired() },
+                    onWalkAway = { viewModel.walkAway() },
                     modifier = Modifier.fillMaxSize()
                 )
             } else {
@@ -202,6 +203,7 @@ fun GameScreen(
                         onUseAskFriend = { viewModel.useAskFriend() },
                         onUseAudiencePoll = { viewModel.useAudiencePoll() },
                         onTimerExpired = { viewModel.onTimerExpired() },
+                        onWalkAway = { viewModel.walkAway() },
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
@@ -277,10 +279,12 @@ private fun QuizMainColumn(
     onUseAskFriend: () -> Unit,
     onUseAudiencePoll: () -> Unit,
     onTimerExpired: () -> Unit,
+    onWalkAway: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var showCompactPrizeLadder by remember(uiState.currentIndex) { mutableStateOf(false) }
     var showCompactLifelines by remember(uiState.currentIndex) { mutableStateOf(false) }
+    var showWalkAwayDialog by remember { mutableStateOf(false) }
 
     val timerDurationMs = remember(uiState.timerKey) {
         when (currentQuestion?.difficulty) {
@@ -318,6 +322,7 @@ private fun QuizMainColumn(
         if (uiState.selectedAnswer != null || uiState.answerPhase != AnswerPhase.QUESTION) {
             showCompactPrizeLadder = false
             showCompactLifelines = false
+            showWalkAwayDialog = false
         }
     }
 
@@ -443,6 +448,15 @@ private fun QuizMainColumn(
                 }
             }
 
+            if (uiState.answerPhase == AnswerPhase.QUESTION && uiState.selectedAnswer == null) {
+                GameActionButton(
+                    text = "WALK AWAY  •  ${formatPrize(uiState.prizeMoney)}",
+                    compactMode = compactLayout,
+                    onClick = { showWalkAwayDialog = true },
+                    secondary = true
+                )
+            }
+
             if (uiState.answerPhase == AnswerPhase.SELECTED) {
                 GameActionButton(
                     text = "LOCK IN ANSWER",
@@ -458,6 +472,17 @@ private fun QuizMainColumn(
                     onClick = onNextQuestion
                 )
             }
+        }
+
+        if (showWalkAwayDialog) {
+            WalkAwayDialog(
+                amount = uiState.prizeMoney,
+                onDismiss = { showWalkAwayDialog = false },
+                onConfirm = {
+                    showWalkAwayDialog = false
+                    onWalkAway()
+                }
+            )
         }
     }
 }
@@ -1122,27 +1147,40 @@ private fun QuestionCard(
 private fun GameActionButton(
     text: String,
     compactMode: Boolean = false,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    secondary: Boolean = false
 ) {
+    val background = if (secondary)
+        Brush.horizontalGradient(listOf(Color(0xFF1E1A2E), Color(0xFF2A2040), Color(0xFF1E1A2E)))
+    else
+        Brush.horizontalGradient(listOf(Color(0xFFFFE47A), JesterGold, Color(0xFFFFC726)))
+    val textColor = if (secondary) Color.White.copy(0.55f) else Color(0xFF101221)
+    val shadowColor = if (secondary) Color.Transparent else JesterGold.copy(0.45f)
+
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .shadow(12.dp, RoundedCornerShape(20.dp), ambientColor = JesterGold.copy(0.45f))
+            .shadow(if (secondary) 0.dp else 12.dp, RoundedCornerShape(20.dp), ambientColor = shadowColor)
             .clip(RoundedCornerShape(20.dp))
-            .background(Brush.horizontalGradient(listOf(Color(0xFFFFE47A), JesterGold, Color(0xFFFFC726))))
+            .background(background)
+            .border(
+                width = if (secondary) 1.dp else 0.dp,
+                color = if (secondary) Color.White.copy(0.1f) else Color.Transparent,
+                shape = RoundedCornerShape(20.dp)
+            )
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null
             ) { onClick() }
-            .padding(vertical = if (compactMode) 14.dp else 17.dp),
+            .padding(vertical = if (compactMode) 12.dp else 14.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = text,
-            color = Color(0xFF101221),
-            fontWeight = FontWeight.Black,
-            fontSize = if (compactMode) 15.sp else 16.sp,
-            letterSpacing = if (compactMode) 1.3.sp else 1.8.sp
+            color = textColor,
+            fontWeight = if (secondary) FontWeight.Medium else FontWeight.Black,
+            fontSize = if (compactMode) 13.sp else 14.sp,
+            letterSpacing = if (compactMode) 0.8.sp else 1.2.sp
         )
     }
 }
@@ -1191,6 +1229,25 @@ private fun ExitGameDialog(
         )
         DialogButton("Keep Playing", JesterGold, Color(0xFF101221), onDismiss)
         DialogButton("Quit Game", Color(0x29FF5A6A), Color(0xFFFF8B97), onQuit)
+    }
+}
+
+@Composable
+private fun WalkAwayDialog(
+    amount: Long,
+    onDismiss: () -> Unit,
+    onConfirm: () -> Unit
+) {
+    OverlayDialogCard {
+        Text(text = "Walk Away?", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
+        Text(
+            text = "Do you want to walk away with ${formatPrize(amount)}?",
+            color = Color(0xFFFFF8E8).copy(0.72f),
+            fontSize = 14.sp,
+            textAlign = TextAlign.Center
+        )
+        DialogButton("Keep Playing", JesterGold, Color(0xFF101221), onDismiss)
+        DialogButton("Walk Away", Color(0x29FF5A6A), Color(0xFFFF8B97), onConfirm)
     }
 }
 

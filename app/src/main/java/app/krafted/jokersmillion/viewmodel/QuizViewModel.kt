@@ -252,6 +252,12 @@ class QuizViewModel(
         }
     }
 
+    fun walkAway() {
+        val state = _uiState.value
+        if (state.sessionComplete || state.selectedAnswer != null || state.answerPhase != AnswerPhase.QUESTION) return
+        onSessionComplete(victory = false, finalPrize = state.prizeMoney)
+    }
+
     fun resetSession() {
         _uiState.value = QuizUiState()
     }
