@@ -38,6 +38,9 @@ import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Remove
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -51,7 +54,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -76,6 +82,10 @@ import app.krafted.jokersmillion.ui.components.JokerReaction
 import app.krafted.jokersmillion.ui.components.LifelineBar
 import app.krafted.jokersmillion.ui.components.MoneyLadder
 import app.krafted.jokersmillion.ui.components.PhoneFriendDialog
+import app.krafted.jokersmillion.ui.components.TimerBar
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import kotlinx.coroutines.delay
 import app.krafted.jokersmillion.ui.theme.JesterGold
 import app.krafted.jokersmillion.viewmodel.AnswerPhase
 import app.krafted.jokersmillion.viewmodel.JokerState
@@ -175,6 +185,7 @@ fun GameScreen(
                     onUseFiftyFifty = { viewModel.useFiftyFifty() },
                     onUseAskFriend = { viewModel.useAskFriend() },
                     onUseAudiencePoll = { viewModel.useAudiencePoll() },
+                    onTimerExpired = { viewModel.onTimerExpired() },
                     modifier = Modifier.fillMaxSize()
                 )
             } else {
@@ -190,6 +201,7 @@ fun GameScreen(
                         onUseFiftyFifty = { viewModel.useFiftyFifty() },
                         onUseAskFriend = { viewModel.useAskFriend() },
                         onUseAudiencePoll = { viewModel.useAudiencePoll() },
+                        onTimerExpired = { viewModel.onTimerExpired() },
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight()
@@ -232,6 +244,12 @@ fun GameScreen(
         if (uiState.sessionComplete) {
             SessionCompleteDialog(
                 uiState = uiState,
+                savedName = savedName,
+                onSubmitName = { name ->
+                    viewModel.submitPlayerName(name)
+                    context.getSharedPreferences("jokers_million", android.content.Context.MODE_PRIVATE)
+                        .edit().putString("player_name", name).apply()
+                },
                 onRestart = { viewModel.startSession(savedName) },
                 onBack = onBack
             )
@@ -258,10 +276,43 @@ private fun QuizMainColumn(
     onUseFiftyFifty: () -> Unit,
     onUseAskFriend: () -> Unit,
     onUseAudiencePoll: () -> Unit,
+    onTimerExpired: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var showCompactPrizeLadder by remember(uiState.currentIndex) { mutableStateOf(false) }
     var showCompactLifelines by remember(uiState.currentIndex) { mutableStateOf(false) }
+
+    val timerDurationMs = remember(uiState.timerKey) {
+        when (currentQuestion?.difficulty) {
+            "EASY" -> 45_000L
+            "MEDIUM" -> 30_000L
+            "HARD" -> 20_000L
+            else -> 30_000L
+        }
+    }
+    var timerProgress by remember(uiState.timerKey) { mutableStateOf(1f) }
+    val animatedTimerProgress by animateFloatAsState(
+        targetValue = timerProgress,
+        animationSpec = tween(80),
+        label = "timerAnim"
+    )
+
+    val currentUiState by rememberUpdatedState(uiState)
+
+    LaunchedEffect(uiState.timerKey) {
+        val tickMs = 100L
+        var elapsed = 0L
+        while (elapsed < timerDurationMs && !currentUiState.sessionComplete) {
+            delay(tickMs)
+            if (currentUiState.answerPhase == AnswerPhase.QUESTION && currentUiState.selectedAnswer == null) {
+                elapsed += tickMs
+                timerProgress = 1f - (elapsed.toFloat() / timerDurationMs)
+            }
+        }
+        if (currentUiState.answerPhase == AnswerPhase.QUESTION && currentUiState.selectedAnswer == null && !currentUiState.sessionComplete) {
+            onTimerExpired()
+        }
+    }
 
     LaunchedEffect(uiState.selectedAnswer, uiState.answerPhase) {
         if (uiState.selectedAnswer != null || uiState.answerPhase != AnswerPhase.QUESTION) {
@@ -290,6 +341,12 @@ private fun QuizMainColumn(
                 prizeMoney = uiState.prizeMoney,
                 compactMode = compactLayout,
                 onBackClick = onBackClick
+            )
+
+            TimerRow(
+                progress = animatedTimerProgress,
+                durationMs = timerDurationMs,
+                active = uiState.answerPhase == AnswerPhase.QUESTION && uiState.selectedAnswer == null
             )
 
             if (compactLayout) {
@@ -1140,6 +1197,8 @@ private fun ExitGameDialog(
 @Composable
 private fun SessionCompleteDialog(
     uiState: QuizUiState,
+    savedName: String,
+    onSubmitName: (String) -> Unit,
     onRestart: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -1150,6 +1209,9 @@ private fun SessionCompleteDialog(
         "You finished with ${formatPrize(uiState.prizeMoney)} after ${uiState.correctCount} correct answers."
     }
 
+    var nameInput by remember { mutableStateOf(savedName) }
+    var nameSaved by remember { mutableStateOf(savedName.isNotBlank()) }
+
     OverlayDialogCard {
         Text(text = title, color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
         Text(text = formatPrize(uiState.prizeMoney), color = JesterGold, fontSize = 28.sp, fontWeight = FontWeight.Black)
@@ -1157,6 +1219,66 @@ private fun SessionCompleteDialog(
         if (uiState.isPersonalBest) {
             Text(text = "New personal best", color = JesterGold.copy(0.9f), fontSize = 12.sp, fontWeight = FontWeight.Bold)
         }
+
+        Spacer(Modifier.height(4.dp))
+
+        Text(
+            text = "LEADERBOARD NAME",
+            color = Color.White.copy(0.45f),
+            fontSize = 10.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 1.sp,
+            modifier = Modifier.fillMaxWidth()
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(10.dp))
+                .background(Color.White.copy(0.07f))
+                .border(
+                    1.dp,
+                    if (nameSaved) JesterGold.copy(0.5f) else Color.White.copy(0.15f),
+                    RoundedCornerShape(10.dp)
+                )
+                .padding(horizontal = 14.dp, vertical = 12.dp)
+        ) {
+            BasicTextField(
+                value = nameInput,
+                onValueChange = { nameInput = it.take(20); nameSaved = false },
+                singleLine = true,
+                textStyle = TextStyle(color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold),
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = {
+                    if (nameInput.isNotBlank()) { onSubmitName(nameInput); nameSaved = true }
+                }),
+                decorationBox = { inner ->
+                    if (nameInput.isEmpty()) {
+                        Text("Enter your name", color = Color.White.copy(0.3f), fontSize = 15.sp)
+                    }
+                    inner()
+                },
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+
+        if (nameSaved) {
+            Text(
+                text = "Saved to leaderboard",
+                color = JesterGold.copy(0.8f),
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold
+            )
+        } else {
+            DialogButton(
+                text = "Save to Leaderboard",
+                backgroundColor = JesterGold.copy(0.15f),
+                contentColor = JesterGold,
+                onClick = {
+                    if (nameInput.isNotBlank()) { onSubmitName(nameInput); nameSaved = true }
+                }
+            )
+        }
+
         DialogButton("Play Again", JesterGold, Color(0xFF101221), onRestart)
         DialogButton("Back Home", Color.White.copy(0.08f), Color.White, onBack)
     }
@@ -1224,6 +1346,34 @@ private fun formatDifficulty(difficulty: String): String = when (difficulty.uppe
     "MEDIUM" -> "MEDIUM ROUND"
     "HARD" -> "HARD ROUND"
     else -> difficulty.replace("_", " ").uppercase()
+}
+
+@Composable
+private fun TimerRow(progress: Float, durationMs: Long, active: Boolean) {
+    val secondsRemaining = (progress * durationMs / 1000).toInt().coerceAtLeast(0)
+    val color = when {
+        progress > 0.5f -> Color.White.copy(0.55f)
+        progress > 0.25f -> Color(0xFFFFEB3B).copy(0.8f)
+        else -> Color(0xFFE53935).copy(0.9f)
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        TimerBar(
+            progress = progress,
+            modifier = Modifier.weight(1f)
+        )
+        Text(
+            text = "${secondsRemaining}s",
+            color = if (active) color else Color.White.copy(0.25f),
+            fontWeight = FontWeight.Black,
+            fontSize = 12.sp,
+            modifier = Modifier.width(30.dp),
+            textAlign = TextAlign.End
+        )
+    }
 }
 
 private fun formatPrize(amount: Long): String = when {

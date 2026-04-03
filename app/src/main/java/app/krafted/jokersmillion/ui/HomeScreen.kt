@@ -68,6 +68,8 @@ import app.krafted.jokersmillion.data.db.AppDatabase
 import app.krafted.jokersmillion.ui.theme.JesterGold
 import app.krafted.jokersmillion.ui.theme.JesterPurple
 import app.krafted.jokersmillion.ui.theme.JesterDark
+import app.krafted.jokersmillion.ui.theme.JesterGreen
+import app.krafted.jokersmillion.ui.theme.JesterRed
 import app.krafted.jokersmillion.viewmodel.HomeViewModel
 import kotlinx.coroutines.delay
 
@@ -603,7 +605,7 @@ fun HomeScreen(
                                 text = "Unlock jesters",
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = JesterPurple.copy(alpha = 0.9f),
+                                color = JesterGreen.copy(alpha = 0.9f),
                                 letterSpacing = 0.4.sp
                             )
                         }

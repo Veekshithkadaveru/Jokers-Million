@@ -8,14 +8,15 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
-    entities = [QuestionEntity::class, PlayerProgress::class, ScoreRecord::class],
-    version = 2,
+    entities = [QuestionEntity::class, PlayerProgress::class, ScoreRecord::class, GameRecord::class],
+    version = 3,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun questionDao(): QuestionDao
     abstract fun playerProgressDao(): PlayerProgressDao
     abstract fun scoreRecordDao(): ScoreRecordDao
+    abstract fun gameRecordDao(): GameRecordDao
 
     companion object {
         @Volatile
@@ -141,6 +142,25 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(database: SupportSQLiteDatabase) {
+                database.execSQL("DROP TABLE IF EXISTS `game_records`")
+                database.execSQL(
+                    """
+                    CREATE TABLE `game_records` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `setId` INTEGER NOT NULL,
+                        `setTitle` TEXT NOT NULL,
+                        `rungReached` INTEGER NOT NULL,
+                        `prizeWon` INTEGER NOT NULL,
+                        `walkedAway` INTEGER NOT NULL,
+                        `timestamp` INTEGER NOT NULL
+                    )
+                    """.trimIndent()
+                )
+            }
+        }
+
         fun getInstance(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
@@ -148,7 +168,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "jokers_million_database"
                 )
-                    .addMigrations(MIGRATION_1_2)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                     .fallbackToDestructiveMigration()
                     .build()
                 INSTANCE = instance

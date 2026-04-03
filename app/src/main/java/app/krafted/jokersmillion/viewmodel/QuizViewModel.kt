@@ -48,7 +48,8 @@ data class QuizUiState(
     val isPersonalBest: Boolean = false,
     val starsEarned: Int = 0,
     val timerKey: Int = 0,
-    val loadError: Boolean = false
+    val loadError: Boolean = false,
+    val lastRecordId: Int = 0
 )
 
 class QuizViewModel(
@@ -240,6 +241,17 @@ class QuizViewModel(
         _uiState.update { it.copy(audiencePollResult = null) }
     }
 
+    fun submitPlayerName(name: String) {
+        val recordId = _uiState.value.lastRecordId
+        if (recordId == 0 || name.isBlank()) return
+        viewModelScope.launch {
+            try {
+                scoreDao.updatePlayerName(recordId, name.trim())
+                playerName = name.trim()
+            } catch (_: Exception) {}
+        }
+    }
+
     fun resetSession() {
         _uiState.value = QuizUiState()
     }
@@ -278,6 +290,7 @@ class QuizViewModel(
             val stars = calculateStars(finalCorrectCount)
 
             var isPersonalBest = false
+            var recordId = 0
             try {
                 val currentProgress = progressDao.getProgress()
                 isPersonalBest = finalPrize > (currentProgress?.bestScore ?: 0)
@@ -293,13 +306,13 @@ class QuizViewModel(
                     )
                 )
 
-                scoreDao.insert(
+                recordId = scoreDao.insert(
                     ScoreRecord(
                         score = finalPrize.toInt(),
                         correctCount = finalCorrectCount,
                         playerName = playerName
                     )
-                )
+                ).toInt()
             } catch (_: Exception) {
             }
 
@@ -309,7 +322,8 @@ class QuizViewModel(
                     sessionComplete = true,
                     isVictory = victory,
                     isPersonalBest = isPersonalBest,
-                    starsEarned = stars
+                    starsEarned = stars,
+                    lastRecordId = recordId
                 )
             }
         }

@@ -91,8 +91,15 @@ fun JokersNavHost(navController: NavHostController) {
             val starsEarned = backStackEntry.arguments?.getInt("starsEarned") ?: 0
             val recordId = backStackEntry.arguments?.getInt("recordId") ?: 0
         }
-        composable(Screen.Collection.route) { }
+        composable(Screen.Collection.route) {
+            app.krafted.jokersmillion.ui.CollectionScreen(
+                onBack = { navController.popBackStack() }
+            )
+        }
         composable(route = Screen.Leaderboard.route) {
+            app.krafted.jokersmillion.ui.LeaderboardScreen(
+                onBack = { navController.popBackStack() }
+            )
         }
     }
 }
